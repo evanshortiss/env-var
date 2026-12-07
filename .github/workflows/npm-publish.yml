@@ -31,4 +31,4 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org/
       - run: npm install
-      - run: npm publish --provenance
+      - run: npm stage publish --provenance
