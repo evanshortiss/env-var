@@ -29,6 +29,7 @@ Verification, sanitization, and type coercion for environment variables in Node.
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Contributing](CONTRIBUTING.md)
 - [Examples](EXAMPLE.md): Example usage of `env-var`
+- [Migrating from v7 to v8](#migrating-from-v7-to-v8)
 
 ## Install
 
@@ -72,7 +73,7 @@ const PORT = env.get('PORT').default('5432').asPortNumber()
 ### Node.js TypeScript example
 
 ```ts
-import * as env from 'env-var';
+import env from 'env-var';
 
 // Read a PORT environment variable and ensure it's a positive integer.
 // An EnvVarError will be thrown if the variable is not set, or if it
@@ -87,9 +88,9 @@ such as `vite` imposes special conventions and doesn't expose `process.env`.
 Use `from` function to workaround this, and create an `env` object like so:
 
 ```ts
-import { from } from 'env-var'
+import env from 'env-var'
 
-const env = from({
+const myEnv = env.from({
   BASE_URL: import.meta.env.BASE_URL,
   VITE_CUSTOM_VARIABLE: import.meta.env.CUSTOM_VARIABLE
 })
@@ -140,6 +141,30 @@ You can optionally use [dotenv](https://www.npmjs.com/package/dotenv) with [env-
 There is no coupling between `dotenv` and `env-var`, but you can easily use them both together. This loose coupling reduces package bloat and allows you to start or stop using one without being forced to do the same for the other.
 
 See the ['dotenv' section of EXAMPLE.md](EXAMPLE.md#dotenv) for more information.
+
+## Migrating from v7 to v8
+
+v8 fixes ES Module compatibility ([#179](https://github.com/evanshortiss/env-var/issues/179)). The runtime API is unchanged, but TypeScript import patterns have changed:
+
+```ts
+// Before (v7)
+import * as env from 'env-var';
+import { get, from } from 'env-var';
+
+// After (v8)
+import env from 'env-var';
+// then use env.get(), env.from(), etc.
+```
+
+Exported types are now accessed via the `env` namespace:
+
+```ts
+import env from 'env-var';
+
+const myExtension: env.ExtensionFn<number> = (value) => parseInt(value);
+```
+
+CommonJS `require('env-var')` usage is unaffected.
 
 ## Contributing
 

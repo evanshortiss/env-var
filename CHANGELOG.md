@@ -1,3 +1,10 @@
+## 8.0.0 (07/12/2026)
+* Fix ES Module compatibility (#179)
+* TypeScript definitions now use `export =` to match the CommonJS runtime
+* Named TypeScript imports (`import { get } from 'env-var'`) are replaced by a default import (`import env from 'env-var'`)
+* Update GitHub Actions to use Node.js 18/20/22 and latest action versions
+* Use npm Trusted Publishers for package publishing
+
 ## 7.5.0 (20/05/2024)
 * Add `AsSet()` accessor (#173)
 
