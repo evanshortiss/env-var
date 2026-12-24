@@ -503,6 +503,16 @@ describe('env-var', function () {
       }).to.throw()
     })
 
+    it('should throw an error - value was null, a number, a string or a boolean', function () {
+      ['null', '1', '"value"', 'true'].forEach(function (value) {
+        process.env.JSON_OBJECT = value
+
+        expect(function () {
+          mod.get('JSON_OBJECT').asJsonObject()
+        }).to.throw('env-var: "JSON_OBJECT" should be a parseable JSON Object')
+      })
+    })
+
     it('should return a JSON Object', function () {
       expect(
         mod.get('JSON_OBJECT').asJsonObject()
