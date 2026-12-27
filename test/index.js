@@ -226,6 +226,16 @@ describe('env-var', function () {
   })
 
   describe('#asFloat', function () {
+    it('should reject non-decimal literals instead of returning zero', function () {
+      for (const value of ['0x10', '0b11', '0o10', ' 0XFF']) {
+        expect(() => mod.from({ FLOAT: value }).get('FLOAT').asFloat()).to.throw('should be a valid float')
+      }
+    })
+
+    it('should accept decimal scientific notation', function () {
+      expect(mod.from({ FLOAT: '1.2e3' }).get('FLOAT').asFloat()).to.equal(1200)
+    })
+
     it('should return a float', function () {
       expect(mod.get('FLOAT').asFloat()).to.be.a('number')
       expect(mod.get('FLOAT').asFloat()).to.equal(parseFloat(TEST_VARS.FLOAT))
