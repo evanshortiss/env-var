@@ -176,7 +176,7 @@ const dbpass = env.get('DB_PASSWORD').convertFromBase64().asString()
 
 #### asArray([delimiter: string])
 
-Reads an environment variable as a string, then splits it on each occurence of
+Reads an environment variable as a string, then splits it on each occurrence of
 the specified _delimiter_. By default a comma is used as the delimiter. For
 example a var set to "1,2,3" would become ['1', '2', '3']. Example outputs for
 specific values are:
@@ -184,6 +184,12 @@ specific values are:
 * Reading `MY_ARRAY=''` results in `[]`
 * Reading `MY_ARRAY='1'` results in `['1']`
 * Reading `MY_ARRAY='1,2,3'` results in `['1', '2', '3']`
+
+Empty fields are discarded, but whitespace is preserved. For example:
+
+* Reading `MY_ARRAY='a,,b,'` with `asArray()` results in `['a', 'b']`
+* Reading `MY_ARRAY='a, b'` with `asArray()` results in `['a', ' b']`
+* Reading `MY_ARRAY='a::b:'` with `asArray(':')` results in `['a', 'b']`
 
 #### asBool()
 
